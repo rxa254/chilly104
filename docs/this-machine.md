@@ -119,3 +119,15 @@ Read and set over USB with plain VIA frames on the keyboard's vendor interface: 
 - Whether the stored values survive a power cycle has not been tested.
 - Over Bluetooth, macOS lists the vendor interface but refuses to open it ("open failed"), so lighting can be read and set only over USB.
 - No battery or charging readout exists over USB (settings ids `00`–`2F` and the other VIA channels were read; nothing battery-like). Over Bluetooth, macOS shows the level in `pmset -g accps`; it read 65 % from 13:52 to 13:57, too short a span to show charging.
+
+# Keymap: as found 2026-12-15
+
+Read over USB with VIA get commands only (`01` protocol, `11` layer count, `12` keymap buffer, `14` encoder); nothing was written. Firmware V3.0.14. The full dump, one hex keycode per matrix position and layer, is in `keymap-as-found-2026-12-15.json`.
+
+- VIA protocol 12 (`0x000C`), so keycodes use the current QMK numbering: Chilkey's custom keys start at `0x7E00` in the order of `customKeycodes` in `nd104_via_v3_1.json`.
+- **6 layers, but only layers 0 and 1 are used.** Layer 0 is the base; the Fn key (matrix 5,10) is `MO(1)`. On layer 1, matrix 4,11 is `MO(2)`. Layers 2 and 3 are almost all transparent; layers 4 and 5 are entirely transparent, with no encoder action.
+- **There is no separate Mac layer.** The base layer stores Windows-order modifiers (5,0 `LCTL`, 5,1 `LGUI`, 5,2 `LALT`), and the Alt key sent Command after `Fn + W`. So the Win/Mac switch happens in firmware, not in the keymap.
+- **F-row.** Layer 0: plain `F1`–`F12`. Layer 1: all transparent, so `Fn + F1`–`F12` also send `F1`–`F12`. No brightness, Mission Control, Launchpad, or play/previous/next on either layer.
+- Already on layer 0: knob = `VOLD`/`VOLU`; the four keys above the numpad (7,12–7,15) = `CALC`, `VOLD`, `VOLU`, `MUTE`; 0,13–0,15 = `PSCR`, `SCRL`, `PAUS`.
+- Matrix 7,9 (the key between F12 and Print Screen) is `0x7E35` on layer 0, past the end of the JSON's custom list, so VIA has no name for it; on layer 1 it is `LCD reset` (`0x7E22`).
+- Layer 1 other keys: knob = `LCD mode-`/`LCD mode+`; 7,12 = `LCD calc`; 5,1 = `TOGG GUI` (the Win-key lock); both space positions = `Out Usb`; 5,12/5,13 = `0x7828`/`0x7829` (not decoded).
