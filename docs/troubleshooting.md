@@ -28,6 +28,7 @@ Also make sure the keyboard is in USB mode (`Fn + Space`).
 ## Wrong modifier keys on Mac (Cmd/Option swapped)
 
 - Hold `Fn + W` for 3 s to switch to the Mac layout. The LCD shows the switch (observed 2026-11-02).
+- **Seen 2026-12-15, over Bluetooth:** Alt acted as Option, not Command, so the keyboard was back in the Windows layout. `Fn + W` fixed it. Mac layout had been set over USB on 2026-11-02. Not isolated: whether the layout is stored per connection mode (USB / BT / 2.4 GHz), or was reset by the 2026-11-23 firmware flash. If the 2.4 GHz mode shows the same thing, set `Fn + W` there too. macOS itself remaps nothing here; the only modifier remap is Caps Lock → Control.
 - If the left Cmd key does nothing, the Win key may be locked. Its backlight is white when locked; press `Fn + Win` to unlock.
 
 ## Web driver (nd104.chilkey.com) won't connect
