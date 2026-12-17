@@ -131,3 +131,15 @@ Read over USB with VIA get commands only (`01` protocol, `11` layer count, `12` 
 - Already on layer 0: knob = `VOLD`/`VOLU`; the four keys above the numpad (7,12–7,15) = `CALC`, `VOLD`, `VOLU`, `MUTE`; 0,13–0,15 = `PSCR`, `SCRL`, `PAUS`.
 - Matrix 7,9 (the key between F12 and Print Screen) is `0x7E35` on layer 0, past the end of the JSON's custom list, so VIA has no name for it; on layer 1 it is `LCD reset` (`0x7E22`).
 - Layer 1 other keys: knob = `LCD mode-`/`LCD mode+`; 7,12 = `LCD calc`; 5,1 = `TOGG GUI` (the Win-key lock); both space positions = `Out Usb`; 5,12/5,13 = `0x7828`/`0x7829` (not decoded).
+
+## Mac F-row on the Fn layer: 2026-12-15
+
+Written over USB with VIA `05` (set keycode) on layer 1, row 0, each key checked first to be transparent (`0x0001`) and read back with `04` afterwards; all ten matched.
+
+| Fn + | F1 | F2 | F3 | F4 | F7 | F8 | F9 | F10 | F11 | F12 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Keycode | `0xBE` BRID | `0xBD` BRIU | `0xC1` Mission Control | `0xC2` Launchpad | `0xAC` MPRV | `0xAE` MPLY | `0xAB` MNXT | `0xA8` MUTE | `0xAA` VOLD | `0xA9` VOLU |
+
+- Layer 0 (plain F1–F12) and Fn + F5/F6 are unchanged. To undo, write `0x0001` back to layer 1, row 0, columns 1–4 and 7–12.
+- The owner reported "looks good" after trying them; which keys were tried, and over which connection, was not recorded.
+- Whether these survive a power cycle or a factory reset (`Space + Backspace`) has not been tested.

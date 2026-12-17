@@ -147,7 +147,7 @@ Details and the as-found settings are in [`docs/this-machine.md`](docs/this-mach
 3. **Customize in the official web driver.** Open https://nd104.chilkey.com/ in **Chrome or Edge** (Firefox and Safari lack WebHID/WebUSB) and click Connect. It handles key remapping, RGB, macros, the screen image/GIF, and time/weather sync. Known bug: the driver refuses to work unless the LCD screen is connected, because the screen is a separate USB device.
 4. **Or use VIA.** Go to https://usevia.app in Chrome, open Settings, turn on "Show Design tab", then load Chilkey's `nd104_via_v3_1.json` (link in [`SOURCES.md`](SOURCES.md)) on the Design tab. The board has 6 layers.
    - In VIA, Chilkey's `CUSTOM(0)` Mission Control and `CUSTOM(1)` Launchpad keys reportedly don't work (Gadgetoid, Nov 2025). The workaround is the **Any** key with `0xc1` for Mission Control and `0xc2` for Launchpad.
-   - The default Fn layer is missing Mac media, brightness, and Mission Control on the F-row. Add them yourself.
+   - The default Fn layer is missing Mac media, brightness, and Mission Control on the F-row. Add them yourself. On this keyboard they were added on 2026-12-15; see `docs/this-machine.md`.
 5. **Set the clock.** Run `tools/set_time.py` (above), or use web driver → Screen → "Update Time" / "Update Weather".
 6. **Bluetooth (optional, after setup).** Hold `Fn + Z` (or `X`, `C`) for 3–5 s until that key flashes fast, then pick **"ND104 BT1"** (or BT2/BT3) in macOS Bluetooth settings. Short-press the same combo later to switch to that channel. 2.4 GHz: hold `Fn + V` until V flashes purple, then plug in the receiver, which is stored in the compartment on the back.
 
